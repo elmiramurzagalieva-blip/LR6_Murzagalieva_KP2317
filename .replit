@@ -1,0 +1,30 @@
+# Определяет основной файл приложения
+entrypoint = "main_var1.py"
+# Указывает версию интерпретатора Python
+modules = ["python-3.11"]
+
+# Блок управления системными пакетами
+[nix]
+channel = "stable-25_05"
+packages = ["cairo", "ffmpeg-full", "freetype", "ghostscript", "glibcLocales", "gobject-introspection", "gtk3", "pkg-config", "qhull", "tcl", "tk"]
+
+# Блок настройки модульного тестирования
+[unitTest]
+language = "python3"
+
+# Блок настройки импорта в gitHub
+[gitHubImport]
+# Файлы, необходимые при импорте репозитория
+requiredFiles = [".replit", "replit.nix"]
+
+# Блок настройки развертывания
+[deployment]
+run = ["python3", "main_var1.py"]
+deploymentTarget = "cloudrun"
+# expertMode - режим эксперта
+[agent]
+expertMode = true
+
+[[ports]]
+localPort = 5904
+externalPort = 80
